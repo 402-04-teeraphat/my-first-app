@@ -39,23 +39,9 @@ html_game_code = r"""<!DOCTYPE html>
       align-items: center;
       color: var(--text);
     }
-    h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.5rem, 4vw, 2.2rem);
-      text-align: center;
-    }
-    .subtitle {
-      color: var(--muted);
-      margin-bottom: 16px;
-      text-align: center;
-    }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      margin-bottom: 16px;
-    }
+    h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 4vw, 2.2rem); text-align: center; }
+    .subtitle { color: var(--muted); margin-bottom: 16px; text-align: center; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 16px; }
     select, button {
       font-family: 'Sarabun', sans-serif;
       font-size: 1rem;
@@ -67,102 +53,28 @@ html_game_code = r"""<!DOCTYPE html>
     }
     select { background: #fff; color: var(--text); }
     .stats-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      justify-content: center;
-      background: #fff;
-      padding: 10px 24px;
-      border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      margin-bottom: 22px;
-      font-weight: 600;
+      display: flex; flex-wrap: wrap; gap: 18px; justify-content: center;
+      background: #fff; padding: 10px 24px; border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); margin-bottom: 22px; font-weight: 600;
     }
-    .game-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      width: 100%;
-      max-width: 920px;
-    }
-    .column {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .column-title {
-      text-align: center;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.8);
-      padding: 8px;
-      border-radius: 8px;
-    }
+    .game-container { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; max-width: 920px; }
+    .column { display: flex; flex-direction: column; gap: 12px; }
+    .column-title { text-align: center; font-weight: 700; background: rgba(255, 255, 255, 0.8); padding: 8px; border-radius: 8px; }
     .card {
-      background: #fff;
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 14px 18px;
-      min-height: 66px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-weight: 600;
-      cursor: pointer;
-      user-select: none;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-      transition: all 0.2s ease;
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 14px 18px;
+      min-height: 66px; display: flex; align-items: center; justify-content: center;
+      text-align: center; font-weight: 600; cursor: pointer; user-select: none;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); transition: all 0.2s ease;
     }
-    .card:hover:not(.matched):not(.wrong) {
-      border-color: #3b82f6;
-      transform: translateY(-2px);
-    }
-    .card.selected {
-      background: #eff6ff;
-      border-color: var(--primary);
-      color: var(--primary-dark);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
-    }
-    .card.wrong {
-      background: #fef2f2 !important;
-      border-color: #ef4444 !important;
-      color: #b91c1c !important;
-      animation: shake 0.35s ease-in-out;
-    }
-    .card.matched {
-      opacity: 0;
-      transform: scale(0.88);
-      pointer-events: none;
-      transition: opacity 0.45s ease 0.15s, transform 0.45s ease 0.15s;
-    }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-7px); }
-      75% { transform: translateX(7px); }
-    }
-    #restart-btn {
-      margin-top: 26px;
-      padding: 12px 28px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
-    }
+    .card:hover:not(.matched):not(.wrong) { border-color: #3b82f6; transform: translateY(-2px); }
+    .card.selected { background: #eff6ff; border-color: var(--primary); color: var(--primary-dark); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22); }
+    .card.wrong { background: #fef2f2 !important; border-color: #ef4444 !important; color: #b91c1c !important; animation: shake 0.35s ease-in-out; }
+    .card.matched { opacity: 0; transform: scale(0.88); pointer-events: none; transition: opacity 0.45s ease 0.15s, transform 0.45s ease 0.15s; }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+    #restart-btn { margin-top: 26px; padding: 12px 28px; background: var(--primary); color: #fff; border: none; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28); }
     #restart-btn:hover { background: var(--primary-dark); }
-    #win-message {
-      display: none;
-      text-align: center;
-      background: #fff;
-      padding: 28px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
-      margin-top: 18px;
-      max-width: 520px;
-    }
-    @media (max-width: 650px) {
-      .game-container { gap: 12px; }
-      .card { padding: 10px; font-size: 0.95rem; }
-    }
+    #win-message { display: none; text-align: center; background: #fff; padding: 28px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12); margin-top: 18px; max-width: 520px; }
+    @media (max-width: 650px) { .game-container { gap: 12px; } .card { padding: 10px; font-size: 0.95rem; } }
   </style>
 </head>
 <body>
@@ -224,4 +136,121 @@ html_game_code = r"""<!DOCTYPE html>
     const mistakesEl = document.getElementById('mistakes');
     const gameBoard = document.getElementById('game-board');
     const leftCol = document.getElementById('left-col');
-    const rightCol =
+    const rightCol = document.getElementById('right-col');
+    const winMessage = document.getElementById('win-message');
+    const winTitle = document.getElementById('win-title');
+    const finalStats = document.getElementById('final-stats');
+    const timeSelect = document.getElementById('time-select');
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function stopTimer() { clearInterval(timerInterval); timerInterval = null; }
+
+    function updateTimer() {
+      const safeTime = Math.max(0, timeRemaining);
+      const m = String(Math.floor(safeTime / 60)).padStart(2, '0');
+      const s = String(safeTime % 60).padStart(2, '0');
+      timerEl.textContent = `${m}:${s}`;
+      timerEl.style.color = safeTime <= 15 ? '#ef4444' : '#2563eb';
+    }
+
+    function startTimer() {
+      stopTimer();
+      const selectedSeconds = parseInt(timeSelect.value, 10);
+      currentInitialTime = Number.isFinite(selectedSeconds) && selectedSeconds > 0 ? selectedSeconds : INITIAL_TIME;
+      timeRemaining = currentInitialTime;
+      updateTimer();
+      timerInterval = setInterval(() => {
+        timeRemaining--;
+        updateTimer();
+        if (timeRemaining <= 0) {
+          stopTimer();
+          isProcessing = true;
+          gameBoard.style.display = 'none';
+          winMessage.style.display = 'block';
+          winTitle.textContent = '⏰ หมดเวลา!';
+          winTitle.style.color = '#ef4444';
+          finalStats.textContent = `จับคู่ได้ ${matchedPairs} / ${DECK.length} คู่ (ผิด ${mistakes} ครั้ง)`;
+        }
+      }, 1000);
+    }
+
+    function initGame() {
+      selectedLeft = null; selectedRight = null; matchedPairs = 0; mistakes = 0; combo = 0; isProcessing = false;
+      scoreEl.textContent = 0; totalEl.textContent = DECK.length; comboEl.textContent = 0; mistakesEl.textContent = 0;
+      winMessage.style.display = 'none'; gameBoard.style.display = 'grid';
+      leftCol.innerHTML = '<div class="column-title">ชื่อสูตร</div>';
+      rightCol.innerHTML = '<div class="column-title">สูตรคณิตศาสตร์</div>';
+      shuffle(DECK).forEach(item => createCard(item, 'left', item.name, leftCol));
+      shuffle(DECK).forEach(item => createCard(item, 'right', item.formula, rightCol));
+      startTimer();
+      if (window.MathJax?.typesetPromise) MathJax.typesetPromise([gameBoard]);
+    }
+
+    function createCard(item, side, html, parent) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.dataset.id = item.id;
+      card.dataset.side = side;
+      card.innerHTML = html;
+      card.addEventListener('click', () => handleSelect(card));
+      parent.appendChild(card);
+    }
+
+    function handleSelect(card) {
+      if (isProcessing || card.classList.contains('matched') || card.classList.contains('wrong')) return;
+      const isLeft = card.dataset.side === 'left';
+      const current = isLeft ? selectedLeft : selectedRight;
+      if (current === card) { card.classList.remove('selected'); if (isLeft) selectedLeft = null; else selectedRight = null; return; }
+      if (current) current.classList.remove('selected');
+      card.classList.add('selected');
+      if (isLeft) selectedLeft = card; else selectedRight = card;
+      if (selectedLeft && selectedRight) checkMatch();
+    }
+
+    function checkMatch() {
+      isProcessing = true;
+      const left = selectedLeft, right = selectedRight;
+      if (left.dataset.id === right.dataset.id) {
+        left.classList.remove('selected'); right.classList.remove('selected');
+        left.classList.add('matched'); right.classList.add('matched');
+        matchedPairs++; combo++; scoreEl.textContent = matchedPairs; comboEl.textContent = combo;
+        confetti({ particleCount: 35, spread: 55, origin: { y: 0.65 } });
+        selectedLeft = null; selectedRight = null; isProcessing = false;
+        if (matchedPairs === DECK.length) {
+          stopTimer();
+          const used = Math.max(0, currentInitialTime - timeRemaining);
+          const mins = Math.floor(used / 60), secs = used % 60;
+          const timeText = mins > 0 ? `${mins} นาที ${secs} วินาที` : `${secs} วินาที`;
+          setTimeout(() => {
+            gameBoard.style.display = 'none'; winMessage.style.display = 'block';
+            winTitle.textContent = '🎉 ยอดเยี่ยมมาก!'; winTitle.style.color = '#16a34a';
+            finalStats.textContent = `จับคู่ครบ ${DECK.length} คู่ ในเวลา ${timeText} (ผิด ${mistakes} ครั้ง)`;
+            confetti({ particleCount: 140, spread: 80, origin: { y: 0.6 } });
+          }, 550);
+        }
+      } else {
+        mistakes++; combo = 0; mistakesEl.textContent = mistakes; comboEl.textContent = combo;
+        left.classList.remove('selected'); right.classList.remove('selected');
+        left.classList.add('wrong'); right.classList.add('wrong');
+        setTimeout(() => {
+          left.classList.remove('wrong'); right.classList.remove('wrong');
+          selectedLeft = null; selectedRight = null; isProcessing = false;
+        }, 550);
+      }
+    }
+
+    initGame();
+  </script>
+</body>
+</html>
+"""
+
+components.html(html_game_code, height=1050, scrolling=True)
