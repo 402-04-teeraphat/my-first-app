@@ -1,4 +1,9 @@
-<!DOCTYPE html>
+import streamlit as st
+import streamlit.components.v1 as components
+
+st.set_page_config(page_title="เกมจับคู่สูตรคณิตศาสตร์", layout="wide")
+
+html_game_code = r"""<!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
@@ -215,10 +220,194 @@
 
     const INITIAL_TIME = 90;
     let currentInitialTime = INITIAL_TIME;
-    let timeRemaining
+    let timeRemaining = INITIAL_TIME;
+    let timerInterval = null;
+    let selectedLeft = null;
+    let selectedRight = null;
+    let matchedPairs = 0;
+    let mistakes = 0;
+    let combo = 0;
+    let isProcessing = false;
+
+    const scoreEl = document.getElementById('score');
+    const totalEl = document.getElementById('total');
+    const timerEl = document.getElementById('timer');
+    const comboEl = document.getElementById('combo');
+    const mistakesEl = document.getElementById('mistakes');
+    const gameBoard = document.getElementById('game-board');
+    const leftCol = document.getElementById('left-col');
+    const rightCol = document.getElementById('right-col');
+    const winMessage = document.getElementById('win-message');
+    const winTitle = document.getElementById('win-title');
+    const finalStats = document.getElementById('final-stats');
+    const topicSelect = document.getElementById('topic-select');
+    const timeSelect = document.getElementById('time-select');
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function updateTimer() {
+      const safeTime = Math.max(0, timeRemaining);
+      const m = String(Math.floor(safeTime / 60)).padStart(2, '0');
+      const s = String(safeTime % 60).padStart(2, '0');
+      timerEl.textContent = `${m}:${s}`;
+      timerEl.style.color = safeTime <= 15 ? '#ef4444' : '#2563eb';
+    }
+
+    function startTimer() {
+      stopTimer();
+      const selectedSeconds = parseInt(timeSelect.value, 10);
+      currentInitialTime = Number.isFinite(selectedSeconds) && selectedSeconds > 0
+        ? selectedSeconds
+        : INITIAL_TIME;
+      timeRemaining = currentInitialTime;
+      updateTimer();
+
+      timerInterval = setInterval(() => {
+        timeRemaining--;
+        updateTimer();
+        if (timeRemaining <= 0) {
+          stopTimer();
+          isProcessing = true;
+          gameBoard.style.display = 'none';
+          winMessage.style.display = 'block';
+          winTitle.textContent = '⏰ หมดเวลา!';
+          winTitle.style.color = '#ef4444';
+          finalStats.textContent = `จับคู่ได้ ${matchedPairs} / ${currentDeck().length} คู่ (ผิด ${mistakes} ครั้ง)`;
+        }
+      }, 1000);
+    }
+
+    function currentDeck() {
+      return DECKS[topicSelect.value] || DECKS.analytic;
+    }
+
+    function initGame() {
+      const deck = currentDeck();
+      selectedLeft = null;
+      selectedRight = null;
+      matchedPairs = 0;
+      mistakes = 0;
+      combo = 0;
+      isProcessing = false;
+
+      scoreEl.textContent = 0;
+      totalEl.textContent = deck.length;
+      comboEl.textContent = 0;
+      mistakesEl.textContent = 0;
+      winMessage.style.display = 'none';
+      gameBoard.style.display = 'grid';
+
+      leftCol.innerHTML = '<div class="column-title">ชื่อสูตร</div>';
+      rightCol.innerHTML = '<div class="column-title">สูตรคณิตศาสตร์</div>';
+
+      shuffle(deck).forEach(item => createCard(item, 'left', item.name, leftCol));
+      shuffle(deck).forEach(item => createCard(item, 'right', item.formula, rightCol));
+
+      startTimer();
+      if (window.MathJax?.typesetPromise) {
+        MathJax.typesetPromise([gameBoard]);
+      }
+    }
+
+    function createCard(item, side, html, parent) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.dataset.id = item.id;
+      card.dataset.side = side;
+      card.innerHTML = html;
+      card.addEventListener('click', () => handleSelect(card));
+      parent.appendChild(card);
+    }
+
+    function handleSelect(card) {
+      if (isProcessing || card.classList.contains('matched') || card.classList.contains('wrong')) return;
+      const isLeft = card.dataset.side === 'left';
+      const current = isLeft ? selectedLeft : selectedRight;
+
+      if (current === card) {
+        card.classList.remove('selected');
+        if (isLeft) selectedLeft = null; else selectedRight = null;
+        return;
+      }
+      if (current) current.classList.remove('selected');
+      card.classList.add('selected');
+      if (isLeft) selectedLeft = card; else selectedRight = card;
+
+      if (selectedLeft && selectedRight) checkMatch();
+    }
+
+    function checkMatch() {
+      isProcessing = true;
+      const left = selectedLeft;
+      const right = selectedRight;
+      const deck = currentDeck();
+
+      if (left.dataset.id === right.dataset.id) {
+        left.classList.remove('selected');
+        right.classList.remove('selected');
+        left.classList.add('matched');
+        right.classList.add('matched');
+        matchedPairs++;
+        combo++;
+        scoreEl.textContent = matchedPairs;
+        comboEl.textContent = combo;
+        confetti({ particleCount: 35, spread: 55, origin: { y: 0.65 } });
+
+        selectedLeft = null;
+        selectedRight = null;
+        isProcessing = false;
+
+        if (matchedPairs === deck.length) {
+          stopTimer();
+          const used = Math.max(0, currentInitialTime - timeRemaining);
+          const mins = Math.floor(used / 60);
+          const secs = used % 60;
+          const timeText = mins > 0 ? `${mins} นาที ${secs} วินาที` : `${secs} วินาที`;
+
+          setTimeout(() => {
+            gameBoard.style.display = 'none';
+            winMessage.style.display = 'block';
+            winTitle.textContent = '🎉 ยอดเยี่ยมมาก!';
+            winTitle.style.color = '#16a34a';
+            finalStats.textContent = `จับคู่ครบ ${deck.length} คู่ ในเวลา ${timeText} (ผิด ${mistakes} ครั้ง)`;
+            confetti({ particleCount: 140, spread: 80, origin: { y: 0.6 } });
+          }, 550);
+        }
+      } else {
+        mistakes++;
+        combo = 0;
+        mistakesEl.textContent = mistakes;
+        comboEl.textContent = combo;
+        left.classList.remove('selected');
+        right.classList.remove('selected');
+        left.classList.add('wrong');
+        right.classList.add('wrong');
+        setTimeout(() => {
+          left.classList.remove('wrong');
+          right.classList.remove('wrong');
+          selectedLeft = null;
+          selectedRight = null;
+          isProcessing = false;
+        }, 550);
+      }
+    }
+
+    initGame();
+  </script>
 </body>
 </html>
 """
 
-# แสดงผล HTML บน Streamlit
 components.html(html_game_code, height=1050, scrolling=True)
