@@ -78,7 +78,7 @@ html_game_code = r"""<!DOCTYPE html>
   </style>
 </head>
 <body>
-  <h1>📐 จับคู่สูตรเรขาคณิตวิเคราะห์ ม.4</h1>
+  <h1>📐 จับคู่สูตรเรขาคณิตวิเคราะห์ </h1>
   <div class="subtitle">เลือก <b>ชื่อสูตร (ซ้าย)</b> คู่กับ <b>สูตร (ขวา)</b> ให้ครบในเวลา <b>01:30</b></div>
 
   <div class="toolbar">
